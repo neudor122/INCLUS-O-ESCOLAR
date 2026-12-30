@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | Inclusão Escolar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        main { max-width: 360px; margin: 10vh auto; padding: 24px; display: grid; gap: 12px; }
+        form { display: grid; gap: 8px; }
+        input, button { font: inherit; padding: 12px; border-radius: 8px; border: 1px solid var(--border-dark); }
+        button { background: var(--primary); color: #fff; border: 0; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Inclusão Escolar</h1>
+        <form id="f">
+            <label for="nome">Nome</label>
+            <input id="nome" autocomplete="username" required>
+            <label for="senha">Senha</label>
+            <input id="senha" type="password" autocomplete="current-password" required>
+            <button>Entrar</button>
+        </form>
+        <p id="erro" role="alert"></p>
+        <a href="admin.html">Sou o administrador</a>
+    </main>
+    <script src="js/portal.js"></script>
+    <script>
+        f.onsubmit = async e => {
+            e.preventDefault();
+            try {
+                Portal.guardar(await Portal.chamar("/login", "POST", { nome: nome.value, senha: senha.value }));
+                location.href = "index.html";
+            } catch (x) {
+                erro.textContent = x.status ? x.message : "Servidor desligado. Inicie o backend.";
+            }
+        };
+    </script>
+</body>
+</html>
